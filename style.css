@@ -72,8 +72,8 @@
     flex-direction: column;
 }
 .rest-card:hover{
-    border: 2px solid black;
     cursor: pointer;
+    background-color:rgba(180, 176, 176, 0.977);
 }
 
 .body
