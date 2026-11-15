@@ -1,29 +1,5 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-
-const Header = () => {
-  return (
-    <div className="header">
-      <div className="name">
-        <div className="logo-container">
-          <img className="logo" src="https://img.magnific.com/free-vector/food-shopping-logo-template-design_460848-10299.jpg" alt="FOOD" />
-        </div>
-        <h2>FeastUp</h2>
-      </div>
-      <div className="nav-container">
-        <ul className="nav-items">
-          <li>Home</li>
-          <li>About Us</li>
-          <li>Contact Us</li>
-          <li>Cart</li>
-        </ul>
-      </div>
-    </div>
-  );
-};
-
 let i=0;
-const restaurantList = [
+export const restaurantList = [
   {
     id:i++,
     pic: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=740&q=80",
@@ -105,51 +81,3 @@ const restaurantList = [
     time: "45"
   }
 ];
-
-
-
-const Restcard = (props) => {
-  const {pic,name,cusines,rating,time}=props?.resdata;
-  return (
-    <div className="rest-card">
-      <div className="res-img-container" >
-        <img className="res-img" src={pic}></img>
-      </div>
-      <div className="res-text">
-        <h3 style={{margin:0}}>{name}</h3>
-        <h4 style={{margin:0}}>{cusines}</h4>
-        <h4 style={{margin:0}}>{rating}</h4>
-        <h4 style={{margin:0}}>{time}</h4>
-      </div>
-    </div>
-  );
-};
-
-const Body = () => {
-  return (
-    <div className="body">
-      <div className="search_bar">search_bar</div>
-      <div className="card-container">
-        {restaurantList.map((restaurant) => {
-          return(
-          <Restcard
-            key={restaurant.id}
-            resdata={restaurant}
-          />);
-        })}
-      </div>
-    </div>
-  );
-};
-
-const AppLayout = () => {
-  return (
-    <div className="app" >
-      <Header />
-      <Body/>
-    </div>
-  );
-};
-
-const root = createRoot(document.getElementById("root"));
-root.render(<AppLayout />);

@@ -1,0 +1,1 @@
+export const logo="https://img.magnific.com/free-vector/food-shopping-logo-template-design_460848-10299.jpg";
