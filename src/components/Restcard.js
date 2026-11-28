@@ -8,7 +8,7 @@ const Restcard = (props) => {
       <div className="res-text">
         <h3 style={{margin:0}}>{name}</h3>
         <h4 style={{margin:0}}>{cusines}</h4>
-        <h4 style={{margin:0}}>{rating}</h4>
+        <h4 style={{margin:0}}>{rating} stars</h4>
         <h4 style={{margin:0}}>{time}</h4>
       </div>
     </div>
