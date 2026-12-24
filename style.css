@@ -128,3 +128,14 @@
     margin-top:1rem;
     width: 10rem;
 }
+
+.shimmer-con
+{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap:1rem;
+    justify-content: center;
+    align-items: center;
+}
