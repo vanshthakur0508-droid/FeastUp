@@ -1,7 +1,7 @@
 import Restcard from "./Restcard";
 import { useState } from "react";
 import { useEffect } from "react";
-import { restaurantList } from "../utils/data";
+// import { restaurantList } from "../utils/data";
 import { Shimmer_ui } from "./Shimmer";
 
 
