@@ -128,7 +128,7 @@
 
 .topbtn
 {
-    margin-top:1rem;
+    /* margin-top:1rem; */
     width: 10rem;
 }
 
@@ -151,4 +151,11 @@
     justify-content: center;
     align-items: center;
     cursor:pointer;
+}
+
+.filter
+{
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 2rem;
 }
