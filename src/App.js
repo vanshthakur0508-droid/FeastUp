@@ -3,14 +3,14 @@ import { createRoot } from "react-dom/client";
 import Header from "./components/Header";
 import About from "./components/About.js";
 import Body from "./components/Body";
-import {Contact} from "./components/Contactus"
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { Contact } from "./components/Contactus";
+import { createBrowserRouter, RouterProvider ,Outlet } from "react-router";
 
 const AppLayout = () => {
   return (
     <div className="app">
       <Header />
-      <Body />
+      <Outlet />
     </div>
   );
 };
@@ -19,15 +19,21 @@ const appRouter = createBrowserRouter([
   {
     path: "/",
     element: <AppLayout />,
+    children: [
+      {
+        path: "/about",
+        element: <About />,
+      },
+      {
+        path: "/contact",
+        element: <Contact />,
+      },
+      {
+        path: "/",
+        element: <Body />,
+      },
+    ],
   },
-  {
-    path: "/about",
-    element: <About />,
-  },
-  {
-    path:"/contact",
-    element:<Contact />
-  }
 ]);
 
 const root = createRoot(document.getElementById("root"));
