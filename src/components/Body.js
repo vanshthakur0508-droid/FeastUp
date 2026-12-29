@@ -1,8 +1,8 @@
 import Restcard from "./Restcard";
 import { useState } from "react";
 import { useEffect } from "react";
-// import { restaurantList } from "../utils/data";
 import { Shimmer_ui } from "./Shimmer";
+import { Link } from "react-router";
 
 const Body = () => {
   const [Listofrestaurant, setListofrestaurant] = useState([]);
@@ -18,7 +18,6 @@ const Body = () => {
       "https://indiarestros.com/api/v1/restaurants?city=delhi&limit=20&utm",
     );
     const jsono = await data.json();
-    console.log(jsono);
     setListofrestaurant(jsono.results);
     setFilteredrestaurantList(jsono.results);
   };
@@ -44,12 +43,19 @@ const Body = () => {
               SetsearchText(e.target.value);
             }}
           />
-          <button className="search-btn" onClick={ () => {
-            let filteredlist=Listofrestaurant.filter((res)=>{
-              return res.name.toLowerCase().includes(searchText.toLocaleLowerCase());
-            })
-            setFilteredrestaurantList(filteredlist);
-          }}>search</button>
+          <button
+            className="search-btn"
+            onClick={() => {
+              let filteredlist = Listofrestaurant.filter((res) => {
+                return res.name
+                  .toLowerCase()
+                  .includes(searchText.toLocaleLowerCase());
+              });
+              setFilteredrestaurantList(filteredlist);
+            }}
+          >
+            search
+          </button>
         </div>
         <button
           className="topbtn"
@@ -65,7 +71,12 @@ const Body = () => {
       </div>
       <div className="card-container">
         {FilteredrestaurantList.map((restaurant) => {
-          return <Restcard key={restaurant.id} resdata={restaurant} />;
+          const url="/restaurants/"+restaurant.id;
+          return (
+            <Link key={restaurant.id} to={url} className="restaurant-link" >
+              <Restcard resdata={restaurant} />
+            </Link>
+          );
         })}
       </div>
     </div>
