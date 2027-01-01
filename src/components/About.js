@@ -16,16 +16,7 @@ class About extends React.Component {
       <div>
         <h1>We are delivering Food since 2024</h1>
         <h2>Made with lot's of nights</h2>
-        <Userclass
-          name={"Vansh Thakur"}
-          location={"Dehradun"}
-          contact={"vansh@gmail.com"}
-        />
-        <Userclass
-          name={"SC Rai"}
-          location={"Dehradun"}
-          contact={"SC@gmail.com"}
-        />
+        <Userclass />
       </div>
     );
   }
